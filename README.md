@@ -1,13 +1,13 @@
 # Truth Calibration Layer (TCL)
 
-![Status](https://img.shields.io/badge/status-program%20closed%20%C2%B7%20final%20paper%20in%20preparation-334155)
+![Status](https://img.shields.io/badge/status-program%20closed%20%C2%B7%20final%20paper%20complete-334155)
 ![Scope](https://img.shields.io/badge/scope-trust%20estimation%20for%20LLMs-0f766e)
 ![Release](https://img.shields.io/github/v/release/awabmoha/truth-calibration-layer?label=release)
 ![License](https://img.shields.io/badge/license-MIT%20code%20%C2%B7%20CC%20BY%204.0%20docs-475569)
 
 Language models say wrong things with the same fluency as right things. **TCL is my research program to make a model emit, alongside each answer, a calibrated estimate of how much that answer can be trusted, and to have that ability learned inside the model rather than bolted on afterwards.**
 
-I ran it in phases, each with predeclared hypotheses, locked protocols, and pass/fail rules written before any results were seen. **The program is closed (November 28, 2026), and its answer is negative:** on short-answer QA, from 0.5B to 7B parameters, learned hidden-state trust signals (frozen probes, jointly trained heads, mixture-trained heads, and two extra trust dimensions) add little or nothing beyond the model's own answer probability on data they were not trained on. Apart from Phase 1's in-distribution result, every preregistered test failed, every failure is reported here, and the whole program is being written up as one paper ([docs/final/](docs/final/)).
+I ran it in phases, each with predeclared hypotheses, locked protocols, and pass/fail rules written before any results were seen. **The program is closed (November 28, 2026), and its answer is negative:** on short-answer QA, from 0.5B to 7B parameters, learned hidden-state trust signals (frozen probes, jointly trained heads, mixture-trained heads, and two extra trust dimensions) add little or nothing beyond the model's own answer probability on data they were not trained on. Apart from Phase 1's in-distribution result, every preregistered test failed, every failure is reported here, and the whole program is written up as one paper: [*Token Confidence Is Hard to Beat*](paper/tcl-final/tcl-final.pdf).
 
 ## Where the Research Stands
 
@@ -23,7 +23,7 @@ I ran it in phases, each with predeclared hypotheses, locked protocols, and pass
 
 The full plan, hypotheses, decision gates, and change log are in [TCL-Research-Program.md](TCL-Research-Program.md).
 
-**The program is closed (November 28, 2026).** Apart from Phase 1's in-distribution result, every preregistered test failed, in one consistent pattern: on short-answer QA from 0.5B to 7B, learned hidden-state trust signals add little or nothing beyond the model's own answer probability on new data, and what they add appears where that confidence is weak. I am writing the whole program up as one paper. The cross-phase synthesis, the literature review that fixes which findings are new, and the paper outline are in [docs/final/](docs/final/).
+**The program is closed (November 28, 2026).** Apart from Phase 1's in-distribution result, every preregistered test failed, in one consistent pattern: on short-answer QA from 0.5B to 7B, learned hidden-state trust signals add little or nothing beyond the model's own answer probability on new data, and what they add appears where that confidence is weak. The whole program is written up as one paper, [*Token Confidence Is Hard to Beat: A Preregistered Study of Learned Trust Heads for Language Model Question Answering*](paper/tcl-final/tcl-final.pdf) ([paper/tcl-final/](paper/tcl-final/)). The cross-phase synthesis, the final analyses, and the literature review that fixes which findings are new are in [docs/final/](docs/final/).
 
 ## How the Project Got Here
 
@@ -158,12 +158,12 @@ Phase 1 also caught problems in the earlier TCL-v0 records: test sets too small 
 | Path | What it holds |
 |---|---|
 | [TCL-Research-Program.md](TCL-Research-Program.md) | Master plan: hypotheses, locked evaluation protocol, phases, gates, change log |
-| [paper/](paper/) | The Phase 2 negative-result paper (ACL format), [theory paper v2](paper/TCL-Theory-Paper-v2.md), theory paper v1, and the archived TCL-v0 empirical note (the final paper will go here) |
+| [paper/](paper/) | The [final paper](paper/tcl-final/) (TMLR format), the Phase 2 negative-result paper (ACL format), [theory paper v2](paper/TCL-Theory-Paper-v2.md), theory paper v1, and the archived TCL-v0 empirical note |
 | [docs/phase1/](docs/phase1/) | Phase 1 protocols (locked before evaluation), checkpoints with all results, and the label audit |
 | [docs/phase2/](docs/phase2/) | Phase 2 labeling rule v3, the locked Phase 2 and 2b protocols, and both results checkpoints |
 | [docs/phase3/](docs/phase3/) | The locked Phase 3 protocols and their checkpoints |
 | [docs/phase4/](docs/phase4/) | The locked Phase 4a protocol and its checkpoint |
-| [docs/final/](docs/final/) | The program synthesis, the final reporting analyses, the literature review (with its research notes), and the final paper outline |
+| [docs/final/](docs/final/) | The program synthesis, the final reporting analyses, the literature review (with its research notes), and the outline the final paper was built from |
 | [docs/archive/tcl-v0/](docs/archive/tcl-v0/) | June 2026 TCL-v0 notes, runbooks, and run logs, kept for history |
 | [tcl_experiments/](tcl_experiments/) | Code, question sets with fixed splits, run records, and analysis outputs |
 | [notebooks/](notebooks/) | Kaggle notebooks for GPU runs |
@@ -230,8 +230,8 @@ python assets/make_final_figures.py
 
 - **Every experiment maps to a hypothesis** in the research program, with a metric, baselines, and a pass/fail rule fixed in advance.
 - **Protocols and analysis code are committed before results exist.** Later changes are logged as amendments with the reason and the evidence that forced them.
-- **Negative results are reported in full.** Phase 1's local H1 and H2 failures stay on record next to the corrected replication, Phase 2's failed core claim is written up as a paper, and the whole program, which ended without a passing transfer test, is being written up as one paper.
-- **Papers use the ACL format** (official ACL LaTeX style).
+- **Negative results are reported in full.** Phase 1's local H1 and H2 failures stay on record next to the corrected replication, Phase 2's failed core claim is written up as a paper, and the whole program, which ended without a passing transfer test, is written up as one paper.
+- **Papers use the official venue styles:** ACL for the Phase 2 paper, TMLR for the final paper.
 - **Primary metrics are ranking-based** (AUROC, AURC), with calibration (ECE, Brier) measured only after giving every method the same post-hoc calibration, so that a method cannot win just by being recalibrated.
 
 ## License
@@ -243,6 +243,14 @@ Code is under the MIT License; papers, docs, figures, and my run records are und
 Awab Mohamed, independent researcher, Qatar. To cite this work, use GitHub's "Cite this repository" button (from [CITATION.cff](CITATION.cff)) or the entries below.
 
 ```bibtex
+@misc{mohamed2026token,
+  author = {Mohamed, Awab},
+  title  = {Token Confidence Is Hard to Beat: A Preregistered Study of Learned Trust Heads for Language Model Question Answering},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://github.com/awabmoha/truth-calibration-layer/blob/main/paper/tcl-final/tcl-final.pdf}
+}
+
 @misc{mohamed2026tcl,
   author = {Mohamed, Awab},
   title  = {Truth Calibration Layer: A Research Program on Trust Estimation for Language Models},

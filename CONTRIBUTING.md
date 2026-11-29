@@ -1,6 +1,6 @@
 # Contributing
 
-TCL is a closed research program (November 28, 2026): I am not running new experiments, and the final paper is being written from what is here. Contributions that make the existing record more correct or easier to check are very welcome.
+TCL is a closed research program (November 28, 2026): I am not running new experiments, and the final paper ([paper/tcl-final/](paper/tcl-final/)) is written from what is here. Contributions that make the existing record more correct or easier to check are very welcome.
 
 ## Most Useful
 

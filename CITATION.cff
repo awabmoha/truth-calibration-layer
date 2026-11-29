@@ -8,21 +8,31 @@ type: software
 license: MIT
 repository-code: "https://github.com/awabmoha/truth-calibration-layer"
 url: "https://github.com/awabmoha/truth-calibration-layer"
-date-released: "2026-11-28"
+date-released: "2026-11-29"
 keywords:
   - trust estimation
   - uncertainty estimation
   - calibration
   - hallucination detection
   - language models
+  - preregistration
+  - negative results
 preferred-citation:
-  type: article
-  title: "Joint Training Does Not Make Trust Heads Transfer: A Preregistered Negative Result"
+  type: unpublished
+  title: "Token Confidence Is Hard to Beat: A Preregistered Study of Learned Trust Heads for Language Model Question Answering"
   authors:
     - family-names: Mohamed
       given-names: Awab
   year: 2026
-  doi: "10.5281/zenodo.24403374"
-  publisher:
-    name: Zenodo
-  url: "https://doi.org/10.5281/zenodo.24403374"
+  url: "https://github.com/awabmoha/truth-calibration-layer/blob/main/paper/tcl-final/tcl-final.pdf"
+references:
+  - type: article
+    title: "Joint Training Does Not Make Trust Heads Transfer: A Preregistered Negative Result"
+    authors:
+      - family-names: Mohamed
+        given-names: Awab
+    year: 2026
+    doi: "10.5281/zenodo.24403374"
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24403374"

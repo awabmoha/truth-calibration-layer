@@ -10,6 +10,7 @@
 6. **[../paper/acl-phase2/](../paper/acl-phase2/)**: the Phase 2 negative-result paper.
 7. **[phase3/](phase3/)** and **[phase4/](phase4/)**: the Phase 3 tests (H4-T, self-consistency, grounding) and their re-run at 7B (Phase 4a).
 8. **[final/TCL-Program-Synthesis.md](final/TCL-Program-Synthesis.md)**: every result in one place, then [final/TCL-Final-Analyses.md](final/TCL-Final-Analyses.md), the [literature review](final/reports/TCL%20novelty%20literature%20review.md), and the [paper outline](final/TCL-Paper-Outline.md).
+9. **[../paper/tcl-final/](../paper/tcl-final/)**: the final paper, *Token Confidence Is Hard to Beat*, covering Phases 1-4a ([PDF](../paper/tcl-final/tcl-final.pdf)).
 
 ## Phase 1 (closed)
 
