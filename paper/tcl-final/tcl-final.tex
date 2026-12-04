@@ -49,7 +49,7 @@ Trained probes on the hidden states of large language models (LLMs) are widely r
 
 \section{Introduction}
 
-Language models produce wrong answers as fluently as right ones.\footnote{The author used an AI assistant (Claude, Anthropic) to help write the code and to draft and edit the text. The author designed the study, made all protocol and analysis decisions, and reviewed every result and the final text, and is responsible for the ideas, claims, and results.} An estimate of how likely each answer is to be correct allows a system to show, flag, or withhold it. The model's own token probabilities provide such an estimate at no cost. A large body of work trains estimators that are reported to do better: probes and heads on hidden states \citep{azaria-mitchell-2023-internal,marks2024geometry,orgad2025llms,liu2024universal}, models fine-tuned to estimate their own uncertainty \citep{kapoor2024large}, and one-pass predictors of sampling-based uncertainty \citep{kossen2024semantic,vashurin2025cocoa}.
+Language models produce wrong answers as fluently as right ones. An estimate of how likely each answer is to be correct allows a system to show, flag, or withhold it. The model's own token probabilities provide such an estimate at no cost. A large body of work trains estimators that are reported to do better: probes and heads on hidden states \citep{azaria-mitchell-2023-internal,marks2024geometry,orgad2025llms,liu2024universal}, models fine-tuned to estimate their own uncertainty \citep{kapoor2024large}, and one-pass predictors of sampling-based uncertainty \citep{kossen2024semantic,vashurin2025cocoa}.
 
 The evidence on whether these estimators generalize is mixed. \citet{kapoor2024large} find that fine-tuned estimators transfer to new question types, while \citet{orgad2025llms} find that probe transfer rarely exceeds what logits alone achieve, and the LM-Polygraph benchmark \citep{vashurin2025benchmarking} finds sequence probability difficult to surpass on short outputs. These studies differ in their baselines, their training data, and whether test data come from a dataset the estimator was trained on, which makes the disagreement hard to resolve.
 
@@ -312,6 +312,10 @@ This work evaluates methods for estimating when a language model's answer can be
 \section*{Reproducibility Statement}
 
 All protocols, amendments, checkpoints, label audits, analysis scripts, score files, and model outputs are available at \repo\ifanon\else{} (release v1.1.0)\fi. Hidden-state arrays are not included but can be regenerated with the provided Kaggle notebooks, which are pinned to specific commits. All analyses run on a CPU from the released files. Appendices~\ref{app:prompts}--\ref{app:compute} give the prompts, hyperparameters, design selection, labels, additional results, amendments, timeline, and compute.
+
+\section*{Use of AI Assistants}
+
+An AI assistant (Claude, Anthropic) was used to help write code and to draft and edit the text. The author takes full responsibility for the content of this paper.
 
 \bibliography{references}
 \bibliographystyle{tmlr}
