@@ -240,7 +240,7 @@ Code is under the MIT License; papers, docs, figures, and my run records are und
 
 ## Author
 
-Awab Mohamed, independent researcher, Qatar. To cite this work, use GitHub's "Cite this repository" button (from [CITATION.cff](CITATION.cff)) or the entries below.
+Awab Mohamed, Lusail University, Qatar. To cite this work, use GitHub's "Cite this repository" button (from [CITATION.cff](CITATION.cff)) or the entries below.
 
 ```bibtex
 @misc{mohamed2026token,

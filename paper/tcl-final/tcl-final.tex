@@ -33,7 +33,7 @@
 \title{Token Confidence Is Hard to Beat:\\A Preregistered Study of Learned Trust Heads\\for Language Model Question Answering}
 
 \author{\name Awab Mohamed \\
-  \addr Independent researcher, Qatar\\
+  \addr Lusail University, Qatar\\
   \url{https://github.com/awabmoha/truth-calibration-layer}}
 
 \def\month{MM}
@@ -44,7 +44,7 @@
 \maketitle
 
 \begin{abstract}
-Trained probes on the hidden states of large language models (LLMs) are widely reported to detect incorrect answers better than the model's own token probabilities. Such comparisons are rarely made on a dataset the probe was not trained on, and rarely under a decision rule fixed in advance. In this work, we test learned trust heads against the answer-span token probability on held-out short-answer question answering (QA) datasets, in a preregistered program of four phases with three models (Qwen2.5-0.5B, Phi-3.5-mini, and Qwen2.5-7B). Every protocol was locked before its data existed, and every analysis was run once. We first show that frozen probes do not transfer across datasets, and that training the head jointly with the backbone does not make it transfer better, in two independent runs. A head trained on a mixture of datasets, and given the token probability as an input, beats that probability on 1 of 6 held-out pairs, and on none of 3 at 7B. Two further trust dimensions, self-consistency and passage grounding, are learnable from a single forward pass but add little to token confidence; the grounding head mainly detects answers given from irrelevant passages, which the 7B model refuses by itself. Finally, exploratory analyses show that the outcome of such comparisons depends on the baseline: against the first-token probability the learned head wins on 4 of 9 held-out pairs, against the best of three free token-probability baselines on 1 of 9. These results extend and qualify prior reports by testing them under stricter conditions, and identify the choice of baseline as one source of the disagreement among them.
+Trained probes on the hidden states of large language models (LLMs) are widely reported to detect incorrect answers better than the model's own token probabilities. Such comparisons are rarely made on a dataset the probe was not trained on, and rarely under a decision rule fixed in advance. In this work, we test learned trust heads against the answer-span token probability on held-out short-answer question answering (QA) datasets, in a preregistered program of four phases with three main models (Qwen2.5-0.5B, Phi-3.5-mini, and Qwen2.5-7B), plus Gemma-2B in the first phase. Every protocol was locked before its data existed, and every analysis was run once. We first show that frozen probes do not transfer across datasets, and that training the head jointly with the backbone does not make it transfer better, in two independent runs. A head trained on a mixture of datasets, and given the token probability as an input, beats that probability on 1 of 6 held-out pairs, and on none of 3 at 7B. Two further trust dimensions, self-consistency and passage grounding, are learnable from a single forward pass but add little to token confidence; the grounding head mainly detects answers given from irrelevant passages, which the 7B model refuses by itself. Finally, exploratory analyses show that the outcome of such comparisons depends on the baseline: against the first-token probability the learned head wins on 4 of 9 held-out pairs, against the best of three free token-probability baselines on 1 of 9. These results extend and qualify prior reports by testing them under stricter conditions, and identify the choice of baseline as one source of the disagreement among them.
 \end{abstract}
 
 \section{Introduction}
@@ -311,7 +311,7 @@ This work evaluates methods for estimating when a language model's answer can be
 
 \section*{Reproducibility Statement}
 
-All protocols, amendments, checkpoints, label audits, analysis scripts, score files, and model outputs are available at \repo\ifanon\else{} (release v1.0.0)\fi. Hidden-state arrays are not included but can be regenerated with the provided Kaggle notebooks, which are pinned to specific commits. All analyses run on a CPU from the released files. Appendices~\ref{app:prompts}--\ref{app:compute} give the prompts, hyperparameters, design selection, labels, additional results, amendments, timeline, and compute.
+All protocols, amendments, checkpoints, label audits, analysis scripts, score files, and model outputs are available at \repo\ifanon\else{} (release v1.1.0)\fi. Hidden-state arrays are not included but can be regenerated with the provided Kaggle notebooks, which are pinned to specific commits. All analyses run on a CPU from the released files. Appendices~\ref{app:prompts}--\ref{app:compute} give the prompts, hyperparameters, design selection, labels, additional results, amendments, timeline, and compute.
 
 \bibliography{references}
 \bibliographystyle{tmlr}
